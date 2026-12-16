@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Registro from "./pages/Registro";
 import Dashboard from "./pages/Dashboard";
+import RegistrarObra from "./pages/RegistrarObra";
 import RutaProtegida from "./RutaProtegida";
 import "./App.css";
 
@@ -15,6 +16,15 @@ function App() {
           element={
             <RutaProtegida>
               <Dashboard />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/registrar-obra"
+          element={
+            <RutaProtegida>
+              <RegistrarObra />
             </RutaProtegida>
           }
         />
