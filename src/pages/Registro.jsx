@@ -49,7 +49,7 @@ function Registro() {
         <h2>Registro de creadores</h2>
         <p>Completa tus datos para registrarte.</p>
 
-        <div aria-live="polite">
+        <div aria-live="polite" role="alert">
           {errores.map((error, index) => (
             <p key={index} style={{ color: "red" }}>
               {error}
