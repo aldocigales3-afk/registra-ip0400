@@ -240,3 +240,42 @@ h3 {
     width: 100%;
   }
 }
+
+.registro {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 30px;
+  background: var(--color-surface);
+  border-radius: var(--border-radius);
+}
+
+.registro form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.registro input,
+.registro select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.registro button {
+  padding: 12px;
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+
+.dashboard {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  text-align: center;
+  background: var(--color-surface);
+  border-radius: var(--border-radius);
+}
