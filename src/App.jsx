@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Registro from "./pages/Registro";
 import Dashboard from "./pages/Dashboard";
 import RegistrarObra from "./pages/RegistrarObra";
+import DetalleObra from "./pages/DetalleObra";
 import RutaProtegida from "./RutaProtegida";
 import "./App.css";
 
@@ -28,6 +29,9 @@ function App() {
             </RutaProtegida>
           }
         />
+       <Route path="/obra/:folio" element={
+  <RutaProtegida><DetalleObra /></RutaProtegida>
+} /> 
       </Routes>
     </BrowserRouter>
   );

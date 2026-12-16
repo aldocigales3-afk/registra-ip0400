@@ -376,3 +376,31 @@ h3 {
     width: 100%;
   }
 }
+
+/* TARJETAS DE OBRAS REGISTRADAS */
+.obra-card {
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 15px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.obra-card h3 {
+  color: #660400;
+  margin-bottom: 10px;
+}
+
+.obra-card button {
+  background: #660400;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.obra-card button:hover {
+  background: #4a0300;
+}

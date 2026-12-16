@@ -1,12 +1,27 @@
 import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
 
 function Dashboard() {
   const navigate = useNavigate();
+  const [obras, setObras] = useState([]);
+  const [error, setError] = useState("");
 
   const usuario = JSON.parse(
     localStorage.getItem("registraIpUsuario") || "null"
   );
+
+  useEffect(() => {
+    fetch("http://localhost:4000/obras")
+      .then((respuesta) => {
+        if (!respuesta.ok) {
+          throw new Error("No se pudieron consultar las obras.");
+        }
+        return respuesta.json();
+      })
+      .then((datos) => setObras(datos))
+      .catch((error) => setError(error.message));
+  }, []);
 
   const cerrarSesion = () => {
     localStorage.removeItem("registraIpUsuario");
@@ -21,6 +36,32 @@ function Dashboard() {
         <p>Tu registro se realizó correctamente.</p>
         <p>Correo: {usuario?.correo}</p>
         <p>Tipo de creador: {usuario?.tipo}</p>
+
+        <hr />
+
+        <h2>Mis obras registradas</h2>
+
+        {error && <p role="alert">{error}</p>}
+
+        {obras.length === 0 && !error && (
+          <p>No hay obras registradas.</p>
+        )}
+
+        {obras.map((obra) => (
+          <div key={obra.folio} className="obra-card">
+            <h3>{obra.titulo}</h3>
+            <p>Folio: {obra.folio}</p>
+            <p>Categoría: {obra.categoria}</p>
+
+            <button
+              onClick={() =>
+                navigate("/obra/" + obra.folio)
+              }
+            >
+              Ver detalles
+            </button>
+          </div>
+        ))}
 
         <button onClick={cerrarSesion}>
           Cerrar sesión
