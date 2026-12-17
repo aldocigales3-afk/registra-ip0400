@@ -3,6 +3,7 @@ import Registro from "./pages/Registro";
 import Dashboard from "./pages/Dashboard";
 import RegistrarObra from "./pages/RegistrarObra";
 import DetalleObra from "./pages/DetalleObra";
+import Galeria from "./pages/Galeria";
 import RutaProtegida from "./RutaProtegida";
 import "./App.css";
 
@@ -29,9 +30,24 @@ function App() {
             </RutaProtegida>
           }
         />
-       <Route path="/obra/:folio" element={
-  <RutaProtegida><DetalleObra /></RutaProtegida>
-} /> 
+
+        <Route
+          path="/obra/:folio"
+          element={
+            <RutaProtegida>
+              <DetalleObra />
+            </RutaProtegida>
+          }
+        />
+
+        <Route
+          path="/galeria"
+          element={
+            <RutaProtegida>
+              <Galeria />
+            </RutaProtegida>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );
