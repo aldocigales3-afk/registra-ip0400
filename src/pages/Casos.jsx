@@ -143,6 +143,12 @@ async function manejarArrastre(resultado) {
                                   <h4>{caso.folio}</h4>
 
                                   <p>
+  Fecha de reporte: {
+    new Date(caso.fechaReporte).toLocaleDateString("es-MX")
+  }
+</p>
+
+                                  <p>
                                     Obra original: {caso.folioObraOriginal}
                                   </p>
 
