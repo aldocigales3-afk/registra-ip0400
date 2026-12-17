@@ -32,7 +32,27 @@ function Registro() {
     setErrores(nuevosErrores);
 
     if (nuevosErrores.length === 0) {
-      const usuario = { nombre, correo, tipo };
+     const nombreNormalizado = nombre.trim().toLowerCase();
+const correoNormalizado = correo.trim().toLowerCase();
+
+const esModerador =
+  nombreNormalizado === "aldo gabriel cigales vazquez" &&
+  correoNormalizado === "aldocigales3@gmail.com";
+
+const esAdministrador =
+  nombreNormalizado === "carlos eduardo martinez lopez" &&
+  correoNormalizado === "carlos.admin@registraip.com";
+
+const usuario = {
+  nombre,
+  correo,
+  tipo,
+  rol: esAdministrador
+  ? "Administrador"
+  : esModerador
+    ? "Moderador"
+    : "Creador"
+};
 
       localStorage.setItem(
         "registraIpUsuario",

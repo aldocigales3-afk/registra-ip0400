@@ -36,6 +36,7 @@ function Dashboard() {
         <p>Tu registro se realizó correctamente.</p>
         <p>Correo: {usuario?.correo}</p>
         <p>Tipo de creador: {usuario?.tipo}</p>
+        <p>Rol: {usuario?.rol || "Creador"}</p>
 
         <hr />
 
@@ -75,6 +76,16 @@ function Dashboard() {
 
         <button onClick={() => navigate("/casos")}>
   Ver expedientes de plagio
+</button>
+
+{usuario?.rol === "Administrador" && (
+  <button onClick={() => alert("Panel de administración")}>
+    Gestionar usuarios
+  </button>
+)}
+
+<button onClick={() => navigate("/notificaciones")}>
+  Centro de notificaciones
 </button>
 
         <button onClick={cerrarSesion}>

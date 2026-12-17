@@ -6,6 +6,7 @@ import DetalleObra from "./pages/DetalleObra";
 import Galeria from "./pages/Galeria";
 import ComparadorSimilitud from "./pages/ComparadorSimilitud";
 import Casos from "./pages/Casos";
+import CentroNotificaciones from "./components/CentroNotificaciones";
 import RutaProtegida from "./RutaProtegida";
 import "./App.css";
 
@@ -63,6 +64,14 @@ function App() {
   element={
     <RutaProtegida>
       <Casos />
+    </RutaProtegida>
+  }
+/>
+<Route
+  path="/notificaciones"
+  element={
+    <RutaProtegida>
+      <CentroNotificaciones />
     </RutaProtegida>
   }
 />

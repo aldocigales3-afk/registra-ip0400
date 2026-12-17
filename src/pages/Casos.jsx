@@ -11,6 +11,14 @@ function Casos() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
 
+  const usuario = JSON.parse(
+  localStorage.getItem("registraIpUsuario") || "null"
+);
+
+const puedeMoverCasos =
+  usuario?.rol === "Moderador" ||
+  usuario?.rol === "Administrador";
+
   const estados = [
     "Reportado",
     "En revisión",
@@ -69,9 +77,10 @@ async function manejarArrastre(resultado) {
       `http://localhost:4000/casos/${draggableId}/estado`,
       {
         method: "PATCH",
-        headers: {
-          "Content-Type": "application/json"
-        },
+       headers: {
+  "Content-Type": "application/json",
+  "x-rol": usuario?.rol || "Creador"
+},
         body: JSON.stringify({
           estado: destination.droppableId
         })
@@ -107,6 +116,13 @@ async function manejarArrastre(resultado) {
           entre obras.
         </p>
 
+        {!puedeMoverCasos && (
+  <p>
+    Modo de solo lectura. Solo Moderadores y Administradores
+    pueden mover los expedientes.
+  </p>
+)}
+
         {cargando && <p>Cargando expedientes...</p>}
 
         {error && <p role="alert">{error}</p>}
@@ -118,7 +134,10 @@ async function manejarArrastre(resultado) {
                 <div className="columna-casos" key={estado}>
                   <h3>{estado}</h3>
 
-                  <Droppable droppableId={estado}>
+                  <Droppable
+  droppableId={estado}
+  isDropDisabled={!puedeMoverCasos}
+>
                     {(provided) => (
                       <div
                         className="lista-casos"
@@ -129,10 +148,11 @@ async function manejarArrastre(resultado) {
                           .filter((caso) => caso.estado === estado)
                           .map((caso, index) => (
                             <Draggable
-                              key={caso.folio}
-                              draggableId={caso.folio}
-                              index={index}
-                            >
+  key={caso.folio}
+  draggableId={caso.folio}
+  index={index}
+  isDragDisabled={!puedeMoverCasos}
+>
                               {(provided) => (
                                 <div
                                   className="tarjeta-caso"
