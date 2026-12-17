@@ -73,6 +73,10 @@ function Dashboard() {
           Ver galería de obras
         </button>
 
+        <button onClick={() => navigate("/casos")}>
+  Ver expedientes de plagio
+</button>
+
         <button onClick={cerrarSesion}>
           Cerrar sesión
         </button>
