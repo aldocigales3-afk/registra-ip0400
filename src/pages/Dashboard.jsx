@@ -54,14 +54,24 @@ function Dashboard() {
             <p>Categoría: {obra.categoria}</p>
 
             <button
-              onClick={() =>
-                navigate("/obra/" + obra.folio)
-              }
+              onClick={() => navigate("/obra/" + obra.folio)}
             >
               Ver detalles
             </button>
           </div>
         ))}
+
+        <hr />
+
+        <h2>Opciones</h2>
+
+        <button onClick={() => navigate("/registrar-obra")}>
+          Registrar nueva obra
+        </button>
+
+        <button onClick={() => navigate("/galeria")}>
+          Ver galería de obras
+        </button>
 
         <button onClick={cerrarSesion}>
           Cerrar sesión
