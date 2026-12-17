@@ -79,15 +79,43 @@ function ComparadorSimilitud() {
                     />
                   </div>
 
-                  {obra.porcentaje > 70 && (
-                    <button
-                      onClick={() =>
-                        navigate("/reporte-plagio/" + obra.folio)
-                      }
-                    >
-                      Reportar como plagio
-                    </button>
-                  )}
+                 {obra.porcentaje > 70 && (
+  <button
+    onClick={async () => {
+      try {
+        const respuesta = await fetch(
+          "http://localhost:4000/casos",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              folioObraOriginal: resultado.obraOriginal.folio,
+              folioObraSospechosa: obra.folio,
+              porcentajeSimilitud: obra.porcentaje
+            })
+          }
+        );
+
+        const datos = await respuesta.json();
+
+        if (!respuesta.ok) {
+          throw new Error(datos.mensaje || "No se pudo registrar el caso.");
+        }
+
+        alert("Caso registrado correctamente: " + datos.folio);
+
+        navigate("/casos");
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }}
+  >
+    Reportar como plagio
+  </button>
+)}
                 </div>
               ))}
             </div>

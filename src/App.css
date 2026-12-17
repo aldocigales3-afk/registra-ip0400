@@ -675,3 +675,81 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/* PRACTICA 07 - TABLERO DE EXPEDIENTES */
+
+.tablero-casos {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.tablero-casos h2 {
+  color: #be1923;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.tablero-casos > p {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.columnas-casos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.columna-casos {
+  background: #f1f2f4;
+  border-radius: 10px;
+  padding: 15px;
+  min-height: 350px;
+}
+
+.columna-casos h3 {
+  text-align: center;
+  color: #333;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #ddd;
+}
+
+.lista-casos {
+  min-height: 250px;
+  padding: 8px;
+}
+
+.tarjeta-caso {
+  background: white;
+  border: 1px solid #ddd;
+  border-left: 5px solid #be1923;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+}
+
+.tarjeta-caso h4 {
+  color: #be1923;
+  margin-top: 0;
+}
+
+.tarjeta-caso p {
+  color: #444;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 750px) {
+  .columnas-casos {
+    grid-template-columns: 1fr;
+  }
+
+  .tablero-casos {
+    padding: 12px;
+  }
+}

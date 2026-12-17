@@ -5,6 +5,7 @@ import RegistrarObra from "./pages/RegistrarObra";
 import DetalleObra from "./pages/DetalleObra";
 import Galeria from "./pages/Galeria";
 import ComparadorSimilitud from "./pages/ComparadorSimilitud";
+import Casos from "./pages/Casos";
 import RutaProtegida from "./RutaProtegida";
 import "./App.css";
 
@@ -50,10 +51,18 @@ function App() {
           }
         />
         <Route
-  path="/comparador/:folio"
+          path="/comparador/:folio"
+          element={
+            <RutaProtegida>
+             <ComparadorSimilitud />
+           </RutaProtegida>
+         }
+        />
+        <Route
+  path="/casos"
   element={
     <RutaProtegida>
-      <ComparadorSimilitud />
+      <Casos />
     </RutaProtegida>
   }
 />
