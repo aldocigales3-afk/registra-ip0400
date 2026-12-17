@@ -72,6 +72,14 @@ function DetalleObra() {
           Descargar certificado
         </button>
 
+        <button
+          onClick={() =>
+            navigate("/comparador/" + obra.folio)
+          }
+        >
+          Comparar similitud con otras obras
+        </button>
+
         <button onClick={() => navigate("/dashboard")}>
           Volver al Dashboard
         </button>

@@ -4,6 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import RegistrarObra from "./pages/RegistrarObra";
 import DetalleObra from "./pages/DetalleObra";
 import Galeria from "./pages/Galeria";
+import ComparadorSimilitud from "./pages/ComparadorSimilitud";
 import RutaProtegida from "./RutaProtegida";
 import "./App.css";
 
@@ -48,6 +49,14 @@ function App() {
             </RutaProtegida>
           }
         />
+        <Route
+  path="/comparador/:folio"
+  element={
+    <RutaProtegida>
+      <ComparadorSimilitud />
+    </RutaProtegida>
+  }
+/>
       </Routes>
     </BrowserRouter>
   );
