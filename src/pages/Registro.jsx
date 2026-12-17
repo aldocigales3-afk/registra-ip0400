@@ -32,7 +32,12 @@ function Registro() {
     setErrores(nuevosErrores);
 
     if (nuevosErrores.length === 0) {
-     const nombreNormalizado = nombre.trim().toLowerCase();
+    const nombreNormalizado = nombre
+  .trim()
+  .toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "");
+
 const correoNormalizado = correo.trim().toLowerCase();
 
 const esModerador =

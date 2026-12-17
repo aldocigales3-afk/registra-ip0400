@@ -10,6 +10,26 @@ function Dashboard() {
   const usuario = JSON.parse(
     localStorage.getItem("registraIpUsuario") || "null"
   );
+  useEffect(() => {
+  if (!usuario) return;
+
+  const usuariosRegistrados = JSON.parse(
+    localStorage.getItem("registraIpUsuarios") || "[]"
+  );
+
+  const existeUsuario = usuariosRegistrados.some(
+    (u) => u.correo === usuario.correo
+  );
+
+  if (!existeUsuario) {
+    usuariosRegistrados.push(usuario);
+
+    localStorage.setItem(
+      "registraIpUsuarios",
+      JSON.stringify(usuariosRegistrados)
+    );
+  }
+}, [usuario]);
 
   useEffect(() => {
     fetch("http://localhost:4000/obras")
@@ -25,6 +45,22 @@ function Dashboard() {
 
   const cerrarSesion = () => {
     localStorage.removeItem("registraIpUsuario");
+    const usuariosRegistrados = JSON.parse(
+  localStorage.getItem("registraIpUsuarios") || "[]"
+);
+
+const existeUsuario = usuariosRegistrados.some(
+  (u) => u.correo === usuario.correo
+);
+
+if (!existeUsuario) {
+  usuariosRegistrados.push(usuario);
+
+  localStorage.setItem(
+    "registraIpUsuarios",
+    JSON.stringify(usuariosRegistrados)
+  );
+}
     navigate("/", { replace: true });
   };
 
@@ -79,7 +115,7 @@ function Dashboard() {
 </button>
 
 {usuario?.rol === "Administrador" && (
-  <button onClick={() => alert("Panel de administración")}>
+  <button onClick={() => navigate("/administrar-usuarios")}>
     Gestionar usuarios
   </button>
 )}

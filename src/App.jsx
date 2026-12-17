@@ -7,6 +7,7 @@ import Galeria from "./pages/Galeria";
 import ComparadorSimilitud from "./pages/ComparadorSimilitud";
 import Casos from "./pages/Casos";
 import CentroNotificaciones from "./components/CentroNotificaciones";
+import AdministrarUsuarios from "./pages/AdministrarUsuarios";
 import RutaProtegida from "./RutaProtegida";
 import "./App.css";
 
@@ -72,6 +73,14 @@ function App() {
   element={
     <RutaProtegida>
       <CentroNotificaciones />
+    </RutaProtegida>
+  }
+/>
+<Route
+  path="/administrar-usuarios"
+  element={
+    <RutaProtegida>
+      <AdministrarUsuarios />
     </RutaProtegida>
   }
 />
